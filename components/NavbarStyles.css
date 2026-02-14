@@ -1,0 +1,224 @@
+/* ================= NAVBAR MAIN ================= */
+
+.NavbarItems {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 5px 15px 0 rgba(0, 0, 0, .25);
+    width: 95%;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translate(-50%);
+    height: 80px;
+    border-radius: 13px;
+    z-index: 9999;
+    background-color: #fff;
+    opacity: 0.95;
+    transition: 0.2s all ease;
+}
+
+.NavbarItems:hover {
+    opacity: 1;
+    width: 96%;
+}
+
+/* ================= GOLD LOGO ================= */
+
+.navbar-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* BIG UTSAV TEXT */
+.logo-main {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    /* text-shadow: 
+    0 0 5px rgba(255, 215, 0, 0.8),
+    0 0 10px rgba(255, 215, 0, 0.6),
+    0 0 20px rgba(255, 215, 0, 0.4); */
+
+
+    background: linear-gradient(
+        90deg,
+        #b8860b,
+        /* #ffd700, */
+        #ccb65e,
+        /* #ffd700, */
+        #b8860b
+        
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-size: 200% auto;
+    animation: shine 3s linear infinite;
+
+    text-shadow:
+        0 0 5px rgba(255, 215, 0, 0.7),
+        0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+/* SMALL SUBTITLE */
+.logo-sub {
+    font-size: 13px;
+    color: #b8860b;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* SHINE ANIMATION */
+@keyframes shine {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ================= NAV LINKS ================= */
+
+.nav-menu {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    grid-gap: 10px;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links {
+    text-decoration: none;
+    color: #222;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+    white-space: nowrap;
+}
+
+.nav-links i {
+    padding-right: 10px;
+}
+
+.nav-links:hover {
+    background-color: #d4af37;
+    color: #fff;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-links-mobile {
+    display: none;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+button:hover {
+    background-color: #151516;
+    color: #fff;
+}
+
+/* ================= MOBILE MENU ================= */
+
+.menu-icons {
+    display: none;
+}
+
+@media screen and (max-width: 850px) {
+
+    .NavbarItems {
+        z-index: 90;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        list-style: none;
+        justify-content: flex-start;
+        background-color: white;
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: -100%;
+        opacity: 0;
+        align-items: stretch;
+        padding: 80px 0 30px 0;
+        margin: 0;
+        transition: 0.3s ease-in-out;
+        border-radius: 13px;
+    }
+
+    .nav-menu.active {
+        left: 0;
+        opacity: 1;
+        z-index: -1;
+        transition: 0.3s ease-in-out;
+    }
+
+    .nav-links {
+        display: block;
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 2rem 0;
+    }
+
+    .nav-links:hover {
+        background: #d4af37;
+        transition: none;
+    }
+
+    button {
+        display: none;
+    }
+
+    .nav-links-mobile {
+        display: block;
+        text-align: center;
+        padding: 1.5rem;
+        margin: auto;
+        border-radius: 4px;
+        width: 80%;
+        background: #d4af37;
+        text-decoration: none;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .menu-icons {
+        display: block;
+        cursor: pointer;
+    }
+
+    .menu-icons i {
+        font-size: 1.4rem;
+        color: #222;
+    }
+
+    /* Slightly smaller logo on mobile */
+    .logo-main {
+        font-size: 26px;
+    }
+
+    .logo-sub {
+        font-size: 11px;
+    }
+}
